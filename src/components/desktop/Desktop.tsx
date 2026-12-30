@@ -9,8 +9,12 @@ import { ApplicationPlaceholder } from '../windows/ApplicationPlaceholder'
 import { AssignmentManager } from '../../features/assignments/AssignmentManager'
 import { SubjectExplorer } from '../../features/subjects/SubjectExplorer'
 import { AcademicCalendar } from '../../features/calendar/AcademicCalendar'
+import { SemesterProgress } from '../../features/progress/SemesterProgress'
 import { useAssignments } from '../../hooks/useAssignments'
-import { getSubjects } from '../../utils/assignmentUtils'
+import {
+  getSubjects,
+  getCompletionPercentage,
+} from '../../utils/assignmentUtils'
 import './Desktop.css'
 
 export function Desktop() {
@@ -50,6 +54,11 @@ export function Desktop() {
       case 'calendar':
         return 'Academic calendar synchronised'
 
+      case 'progress':
+        return `${getCompletionPercentage(
+          assignmentStore.activeAssignments,
+        )}% academic completion`
+
       default:
         return 'Ready'
     }
@@ -78,6 +87,13 @@ export function Desktop() {
       case 'calendar':
         return (
           <AcademicCalendar
+            assignments={assignmentStore.activeAssignments}
+          />
+        )
+
+      case 'progress':
+        return (
+          <SemesterProgress
             assignments={assignmentStore.activeAssignments}
           />
         )

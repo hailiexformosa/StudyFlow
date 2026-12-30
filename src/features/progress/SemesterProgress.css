@@ -1,0 +1,309 @@
+.semester-progress {
+  padding: var(--spacing-sm);
+}
+
+.progress-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border: 3px solid var(--color-border);
+  background: #30263f;
+  color: var(--color-white);
+  box-shadow: var(--border-sunken);
+}
+
+.progress-monitor-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid #665184;
+  color: #b7a9ce;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.progress-monitor-header svg {
+  flex-shrink: 0;
+}
+
+.progress-monitor-reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.progress-monitor-reading strong {
+  display: block;
+  color: var(--color-pink);
+  font-family: var(--font-pixel);
+  font-size: clamp(24px, 5vw, 48px);
+  line-height: 1.5;
+}
+
+.progress-monitor-reading p {
+  margin-top: var(--spacing-sm);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.progress-monitor-symbol {
+  flex-shrink: 0;
+  color: var(--color-pink);
+}
+
+.monitor-progress-bar {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  border: 1px solid #9586a3;
+  background: #51445f;
+}
+
+.monitor-progress-bar::-webkit-progress-bar {
+  background: #51445f;
+}
+
+.monitor-progress-bar::-webkit-progress-value {
+  background: repeating-linear-gradient(
+    90deg,
+    #e6a8c0 0,
+    #e6a8c0 14px,
+    #30263f 14px,
+    #30263f 18px
+  );
+}
+
+.monitor-progress-bar::-moz-progress-bar {
+  background: #e6a8c0;
+}
+
+.progress-monitor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.progress-monitor-footer span {
+  color: #b7a9ce;
+}
+
+.progress-monitor-footer strong {
+  color: var(--color-pink);
+}
+
+.progress-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0;
+}
+
+.progress-statistic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-taskbar);
+  box-shadow: var(--border-raised);
+  text-align: center;
+}
+
+.progress-statistic svg {
+  color: var(--color-purple);
+}
+
+.progress-statistic strong {
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 28px;
+}
+
+.progress-statistic span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.progress-statistic--completed svg {
+  color: var(--color-success);
+}
+
+.progress-statistic--pending svg {
+  color: var(--color-warning);
+}
+
+.progress-statistic--overdue svg {
+  color: var(--color-danger);
+}
+
+.progress-section {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  box-shadow: var(--border-sunken);
+}
+
+.progress-section > h3 {
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.progress-section-description {
+  margin-top: var(--spacing-sm);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.progress-subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.progress-subject {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.progress-subject-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 12px;
+}
+
+.progress-subject-heading strong {
+  overflow-wrap: anywhere;
+}
+
+.progress-subject-heading span {
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.progress-subject progress {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-taskbar);
+}
+
+.progress-subject progress::-webkit-progress-bar {
+  background: var(--color-taskbar);
+}
+
+.progress-subject progress::-webkit-progress-value {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-purple) 0,
+    var(--color-purple) 12px,
+    var(--color-white) 12px,
+    var(--color-white) 15px
+  );
+}
+
+.progress-subject progress::-moz-progress-bar {
+  background: var(--color-purple);
+}
+
+.progress-subject small {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.progress-deadline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.progress-deadline {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+}
+
+.progress-deadline > svg {
+  flex-shrink: 0;
+  color: var(--color-purple);
+}
+
+.progress-deadline-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-deadline-information h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.progress-deadline-information p {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.progress-deadline-information small {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.progress-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  color: var(--color-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .progress-monitor {
+    padding: var(--spacing-md);
+  }
+
+  .progress-monitor-symbol {
+    width: 40px;
+    height: 40px;
+  }
+
+  .progress-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-deadline {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .progress-deadline .priority-label {
+    margin-left: auto;
+  }
+}
