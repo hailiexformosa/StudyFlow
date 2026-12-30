@@ -8,6 +8,7 @@ import { ApplicationWindow } from '../windows/ApplicationWindow'
 import { ApplicationPlaceholder } from '../windows/ApplicationPlaceholder'
 import { AssignmentManager } from '../../features/assignments/AssignmentManager'
 import { SubjectExplorer } from '../../features/subjects/SubjectExplorer'
+import { AcademicCalendar } from '../../features/calendar/AcademicCalendar'
 import { useAssignments } from '../../hooks/useAssignments'
 import { getSubjects } from '../../utils/assignmentUtils'
 import './Desktop.css'
@@ -46,6 +47,9 @@ export function Desktop() {
       case 'subjects':
         return `${getSubjects(assignmentStore.activeAssignments).length} subject folders`
 
+      case 'calendar':
+        return 'Academic calendar synchronised'
+
       default:
         return 'Ready'
     }
@@ -67,6 +71,13 @@ export function Desktop() {
       case 'subjects':
         return (
           <SubjectExplorer
+            assignments={assignmentStore.activeAssignments}
+          />
+        )
+
+      case 'calendar':
+        return (
+          <AcademicCalendar
             assignments={assignmentStore.activeAssignments}
           />
         )
