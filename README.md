@@ -1,75 +1,115 @@
-# React + TypeScript + Vite
+# StudyFlow OS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Your academic life, rebooted.**
 
-Currently, two official plugins are available:
+StudyFlow OS is a React-based academic productivity application inspired by retro desktop operating systems. It transforms conventional assignment management into an interactive desktop experience through vintage computer interfaces, pastel colours, pixel typography and application-style windows.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Overview
 
-## React Compiler
+Developed by Hailie Jade Formosa, a Creative Computing student, as a supporting React project for the Advanced Front-End Development professional portfolio.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The project explores how nostalgic interface design can be combined with modern front-end technologies to create a distinctive and functional student productivity application.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Animated system startup screen.
+- Interactive desktop and application shortcuts.
+- Start menu and taskbar with a live clock.
+- Reusable application windows.
+- Assignment creation, editing and completion tracking.
+- Assignment searching and filtering.
+- Subject-based folder organisation.
+- Interactive academic calendar.
+- Academic progress visualisation.
+- Recycle Bin with restoration and permanent deletion.
+- Persistent assignment data using Local Storage.
+- Responsive layouts.
+- Reduced-motion accessibility support.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Technologies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Technology | Purpose |
+|---|---|
+| React | Component-based interface development |
+| TypeScript | Type safety |
+| Vite | Development and production builds |
+| CSS | Retro styling and responsive layouts |
+| Lucide React | Interface icons |
+| Fontsource | Locally hosted typography |
+| Local Storage | Persistent assignment data |
+| Session Storage | Startup animation session tracking |
+| ESLint | Code quality |
+| Git and GitHub | Version control |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Design Direction
 
+StudyFlow OS takes inspiration from vintage desktop operating systems while incorporating a modern lavender, cream and pastel pink colour palette.
+
+The interface uses pixel typography, raised buttons, application windows, folder icons and a retro taskbar to establish a consistent visual identity.
+
+## Project Architecture
+
+The application follows a feature-based structure:
+
+- `components/desktop` — Desktop, startup screen and taskbar.
+- `components/windows` — Reusable application windows.
+- `components/common` — Shared interface components.
+- `features/assignments` — Assignment management.
+- `features/subjects` — Subject organisation.
+- `features/calendar` — Academic calendar.
+- `features/progress` — Academic statistics.
+- `features/recycle-bin` — Deleted assignment management.
+- `hooks` — Reusable state and persistence logic.
+- `types` — TypeScript interfaces.
+- `utils` — Shared utility functions.
+- `styles` — Global styles and design tokens.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/hailiexformosa/StudyFlow.git
+cd StudyFlow
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run lint` | Check code quality |
+| `npm run preview` | Preview the production build |
+
+## Verification
+
+- ESLint: Passed.
+- TypeScript compilation: Passed.
+- Production build: Passed.
+- Startup animation: Manually verified.
+
+## Limitations
+
+StudyFlow OS is a client-side application. Assignment data is stored locally within the browser and is not synchronised across devices.
+
+The application includes demonstration assignments for showcasing its functionality.
+
+## AI Assistance
+
+AI-assisted guidance was used during development for learning, implementation support and troubleshooting.
+
+## Author
+
+**Hailie Jade Formosa**
+
+Creative Computing Student
+
+Academic Year 2026/2027
