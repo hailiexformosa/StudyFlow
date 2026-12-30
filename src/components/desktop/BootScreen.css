@@ -1,0 +1,221 @@
+.boot-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--spacing-lg);
+  background-color: var(--color-desktop);
+  background-image:
+    linear-gradient(
+      rgb(255 255 255 / 12%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(255 255 255 / 12%) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+
+.boot-window {
+  width: min(100%, 560px);
+  padding: 4px;
+  border: 1px solid var(--color-ink);
+  background: var(--color-cream);
+  box-shadow:
+    var(--border-raised),
+    var(--window-shadow);
+  animation: boot-window-enter 250ms ease-out;
+}
+
+.boot-titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--color-purple);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.boot-titlebar span {
+  flex: 1;
+}
+
+.boot-titlebar button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-ink);
+  background: var(--color-taskbar);
+  color: var(--color-ink);
+  box-shadow: var(--border-raised);
+  font-size: 20px;
+}
+
+.boot-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+}
+
+.boot-computer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--color-border);
+  background: var(--color-pink);
+  color: var(--color-purple);
+  box-shadow: var(--border-raised);
+}
+
+.boot-computer-activity {
+  position: absolute;
+  top: 37px;
+  left: 44px;
+}
+
+.boot-version {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.boot-content h1 {
+  color: var(--color-purple);
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 4vw, 26px);
+  line-height: 1.8;
+}
+
+.boot-tagline {
+  color: var(--color-ink);
+  font-size: 18px;
+}
+
+.boot-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.boot-loading progress {
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  border: 1px solid var(--color-border);
+  background: var(--color-taskbar);
+  box-shadow: var(--border-sunken);
+}
+
+.boot-loading progress::-webkit-progress-bar {
+  background: var(--color-taskbar);
+}
+
+.boot-loading progress::-webkit-progress-value {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-purple) 0,
+    var(--color-purple) 15px,
+    var(--color-taskbar) 15px,
+    var(--color-taskbar) 19px
+  );
+}
+
+.boot-loading progress::-moz-progress-bar {
+  background: var(--color-purple);
+}
+
+.boot-loading-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 32px;
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: left;
+}
+
+.boot-skip {
+  padding: var(--spacing-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.boot-skip:hover {
+  color: var(--color-ink);
+}
+
+.boot-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--color-taskbar);
+  box-shadow: var(--border-sunken);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+@keyframes boot-window-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .boot-screen {
+    padding: var(--spacing-md);
+  }
+
+  .boot-content {
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .boot-computer {
+    width: 100px;
+    height: 100px;
+  }
+
+  .boot-computer-activity {
+    top: 27px;
+    left: 34px;
+  }
+
+  .boot-tagline {
+    font-size: 15px;
+  }
+
+  .boot-loading-status {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-window {
+    animation: none;
+  }
+}
