@@ -5,11 +5,11 @@ import { applications } from './applications'
 import { DesktopIcon } from './DesktopIcon'
 import { Taskbar } from './Taskbar'
 import { ApplicationWindow } from '../windows/ApplicationWindow'
-import { ApplicationPlaceholder } from '../windows/ApplicationPlaceholder'
 import { AssignmentManager } from '../../features/assignments/AssignmentManager'
 import { SubjectExplorer } from '../../features/subjects/SubjectExplorer'
 import { AcademicCalendar } from '../../features/calendar/AcademicCalendar'
 import { SemesterProgress } from '../../features/progress/SemesterProgress'
+import { RecycleBin } from '../../features/recycle-bin/RecycleBin'
 import { useAssignments } from '../../hooks/useAssignments'
 import {
   getSubjects,
@@ -59,6 +59,9 @@ export function Desktop() {
           assignmentStore.activeAssignments,
         )}% academic completion`
 
+      case 'recycle-bin':
+        return `${assignmentStore.deletedAssignments.length} deleted files`
+
       default:
         return 'Ready'
     }
@@ -98,10 +101,20 @@ export function Desktop() {
           />
         )
 
+      case 'recycle-bin':
+        return (
+          <RecycleBin
+            assignments={assignmentStore.deletedAssignments}
+            onRestore={assignmentStore.restoreAssignment}
+            onPermanentDelete={
+              assignmentStore.permanentlyDeleteAssignment
+            }
+            onEmpty={assignmentStore.emptyRecycleBin}
+          />
+        )
+
       default:
-        return active ? (
-          <ApplicationPlaceholder application={active} />
-        ) : null
+        return null
     }
   }
 

@@ -1,0 +1,133 @@
+.recycle-bin {
+  padding: var(--spacing-sm);
+}
+
+.recycle-bin-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-md) 0;
+  padding: var(--spacing-lg);
+  background: var(--color-taskbar);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--border-sunken);
+}
+
+.recycle-bin-banner-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  background: var(--color-cream);
+  color: var(--color-purple);
+  box-shadow: var(--border-raised);
+}
+
+.recycle-bin-banner h3 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+
+.recycle-bin-banner p {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recycle-bin-table-wrapper {
+  min-height: 280px;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  box-shadow: var(--border-sunken);
+}
+
+.recycle-bin-table {
+  min-width: 500px;
+}
+
+.recycle-bin-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: 280px;
+  padding: var(--spacing-lg);
+  color: var(--color-purple);
+  text-align: center;
+}
+
+.recycle-bin-empty h3 {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.recycle-bin-empty p {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.recycle-bin-empty > span {
+  padding: var(--spacing-sm);
+  background: var(--color-taskbar);
+  box-shadow: var(--border-sunken);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.recycle-bin-selected-note {
+  margin-top: var(--spacing-sm);
+  font-style: italic;
+}
+
+.recycle-bin-warning {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-left: 3px solid var(--color-danger);
+  background: #f7dce5;
+  color: #98334e;
+  font-size: 12px;
+}
+
+.recycle-bin-warning strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .recycle-bin-banner {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .recycle-bin-banner-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .recycle-bin-banner-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .recycle-bin-banner h3 {
+    font-size: 14px;
+  }
+
+  .recycle-bin-banner p {
+    font-size: 12px;
+  }
+
+  .recycle-bin .assignment-toolbar .retro-button {
+    flex: 1;
+    min-width: 75px;
+    font-size: 10px;
+  }
+}
