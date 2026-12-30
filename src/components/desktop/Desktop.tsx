@@ -7,7 +7,9 @@ import { Taskbar } from './Taskbar'
 import { ApplicationWindow } from '../windows/ApplicationWindow'
 import { ApplicationPlaceholder } from '../windows/ApplicationPlaceholder'
 import { AssignmentManager } from '../../features/assignments/AssignmentManager'
+import { SubjectExplorer } from '../../features/subjects/SubjectExplorer'
 import { useAssignments } from '../../hooks/useAssignments'
+import { getSubjects } from '../../utils/assignmentUtils'
 import './Desktop.css'
 
 export function Desktop() {
@@ -34,6 +36,46 @@ export function Desktop() {
 
   function minimiseApplication() {
     setMinimised(true)
+  }
+
+  function getWindowStatus() {
+    switch (activeApplication) {
+      case 'assignments':
+        return `${assignmentStore.activeAssignments.length} assignment files`
+
+      case 'subjects':
+        return `${getSubjects(assignmentStore.activeAssignments).length} subject folders`
+
+      default:
+        return 'Ready'
+    }
+  }
+
+  function renderApplication() {
+    switch (activeApplication) {
+      case 'assignments':
+        return (
+          <AssignmentManager
+            assignments={assignmentStore.activeAssignments}
+            onAdd={assignmentStore.addAssignment}
+            onUpdate={assignmentStore.updateAssignment}
+            onToggleCompletion={assignmentStore.toggleCompletion}
+            onDelete={assignmentStore.deleteAssignment}
+          />
+        )
+
+      case 'subjects':
+        return (
+          <SubjectExplorer
+            assignments={assignmentStore.activeAssignments}
+          />
+        )
+
+      default:
+        return active ? (
+          <ApplicationPlaceholder application={active} />
+        ) : null
+    }
   }
 
   return (
@@ -69,25 +111,9 @@ export function Desktop() {
             application={active}
             onClose={closeApplication}
             onMinimise={minimiseApplication}
-            status={
-              active.id === 'assignments'
-                ? `${assignmentStore.activeAssignments.length} assignment files`
-                : 'Ready'
-            }
+            status={getWindowStatus()}
           >
-            {active.id === 'assignments' ? (
-              <AssignmentManager
-                assignments={assignmentStore.activeAssignments}
-                onAdd={assignmentStore.addAssignment}
-                onUpdate={assignmentStore.updateAssignment}
-                onToggleCompletion={
-                  assignmentStore.toggleCompletion
-                }
-                onDelete={assignmentStore.deleteAssignment}
-              />
-            ) : (
-              <ApplicationPlaceholder application={active} />
-            )}
+            {renderApplication()}
           </ApplicationWindow>
         )}
 

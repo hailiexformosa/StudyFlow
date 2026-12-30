@@ -1,0 +1,221 @@
+.subject-explorer {
+  padding: var(--spacing-sm);
+}
+
+.subject-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.subject-toolbar > span {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.subject-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-sm);
+}
+
+.subject-heading h3 {
+  color: var(--color-purple);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.subject-heading p {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.subject-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(150px, 1fr)
+  );
+  gap: var(--spacing-md);
+  min-height: 280px;
+  padding: var(--spacing-lg);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--border-sunken);
+}
+
+.subject-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-sm);
+  min-width: 0;
+  padding: var(--spacing-lg) var(--spacing-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.subject-folder:hover {
+  background: #eee8f5;
+  border: 1px dashed var(--color-purple);
+}
+
+.subject-folder:active {
+  background: #ddd0ee;
+}
+
+.subject-folder strong {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.subject-folder > span {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.subject-folder small {
+  color: var(--color-purple);
+  font-size: 10px;
+}
+
+.subject-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-taskbar);
+  box-shadow: var(--border-sunken);
+}
+
+.subject-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.subject-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  border: 1px solid var(--color-border);
+  background: var(--color-cream);
+}
+
+.subject-progress progress::-webkit-progress-bar {
+  background: var(--color-cream);
+}
+
+.subject-progress progress::-webkit-progress-value {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-purple) 0,
+    var(--color-purple) 12px,
+    var(--color-cream) 12px,
+    var(--color-cream) 15px
+  );
+}
+
+.subject-progress progress::-moz-progress-bar {
+  background: var(--color-purple);
+}
+
+.subject-file-list {
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  box-shadow: var(--border-sunken);
+}
+
+.subject-file {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid #e0dbe6;
+}
+
+.subject-file:last-child {
+  border-bottom: none;
+}
+
+.subject-file:nth-child(even) {
+  background: #f7f5fa;
+}
+
+.subject-file-icon {
+  flex-shrink: 0;
+  color: var(--color-purple);
+}
+
+.subject-completed-icon {
+  color: var(--color-success);
+}
+
+.subject-file-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.subject-file-information h4 {
+  margin: 0 0 var(--spacing-xs);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.subject-file-information p {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.subject-file-information small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.subject-file-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+@media (max-width: 600px) {
+  .subject-folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+
+  .subject-folder {
+    padding: var(--spacing-md) var(--spacing-xs);
+  }
+
+  .subject-file {
+    flex-wrap: wrap;
+  }
+
+  .subject-file-status {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
