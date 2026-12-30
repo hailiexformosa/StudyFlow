@@ -1,0 +1,51 @@
+:root {
+  /* Desktop colours */
+  --color-desktop: #b7a9ce;
+  --color-purple: #665184;
+  --color-pink: #e6a8c0;
+  --color-cream: #f4f1ed;
+  --color-folder: #f3d9a0;
+  --color-ink: #30263f;
+  --color-taskbar: #ded9e7;
+
+  /* Interface colours */
+  --color-white: #ffffff;
+  --color-muted: #746981;
+  --color-border: #82748f;
+  --color-highlight: #ffffff;
+  --color-shadow: #9586a3;
+
+  /* Status colours */
+  --color-success: #537c65;
+  --color-warning: #98772c;
+  --color-danger: #b54b69;
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Operating system dimensions */
+  --taskbar-height: 48px;
+  --window-title-height: 36px;
+
+  /* Retro raised borders */
+  --border-raised:
+    inset 2px 2px 0 var(--color-highlight),
+    inset -2px -2px 0 var(--color-shadow);
+
+  --border-sunken:
+    inset 2px 2px 0 var(--color-shadow),
+    inset -2px -2px 0 var(--color-highlight);
+
+  --window-shadow: 5px 5px 0 rgb(48 38 63 / 25%);
+}

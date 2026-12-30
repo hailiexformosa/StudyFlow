@@ -1,0 +1,107 @@
+import { useState } from 'react'
+import { Monitor } from 'lucide-react'
+import type { ApplicationId } from '../../types/application'
+import { applications } from './applications'
+import { DesktopIcon } from './DesktopIcon'
+import { Taskbar } from './Taskbar'
+import { ApplicationWindow } from '../windows/ApplicationWindow'
+import { ApplicationPlaceholder } from '../windows/ApplicationPlaceholder'
+import { AssignmentManager } from '../../features/assignments/AssignmentManager'
+import { useAssignments } from '../../hooks/useAssignments'
+import './Desktop.css'
+
+export function Desktop() {
+  const [activeApplication, setActiveApplication] =
+    useState<ApplicationId | null>('assignments')
+
+  const [minimised, setMinimised] = useState(false)
+
+  const assignmentStore = useAssignments()
+
+  const active = applications.find(
+    (application) => application.id === activeApplication,
+  )
+
+  function openApplication(id: ApplicationId) {
+    setActiveApplication(id)
+    setMinimised(false)
+  }
+
+  function closeApplication() {
+    setActiveApplication(null)
+    setMinimised(false)
+  }
+
+  function minimiseApplication() {
+    setMinimised(true)
+  }
+
+  return (
+    <div className="desktop-shell">
+      <main className="desktop-workspace">
+        <div className="desktop-brand">
+          <Monitor size={32} aria-hidden="true" />
+
+          <h1>StudyFlow OS</h1>
+
+          <p>Your academic life, rebooted.</p>
+
+          <span>
+            PERSONAL ACADEMIC SYSTEM / v1.0
+          </span>
+        </div>
+
+        <nav
+          className="desktop-shortcuts"
+          aria-label="Desktop applications"
+        >
+          {applications.map((application) => (
+            <DesktopIcon
+              key={application.id}
+              application={application}
+              onOpen={openApplication}
+            />
+          ))}
+        </nav>
+
+        {active && !minimised && (
+          <ApplicationWindow
+            application={active}
+            onClose={closeApplication}
+            onMinimise={minimiseApplication}
+            status={
+              active.id === 'assignments'
+                ? `${assignmentStore.activeAssignments.length} assignment files`
+                : 'Ready'
+            }
+          >
+            {active.id === 'assignments' ? (
+              <AssignmentManager
+                assignments={assignmentStore.activeAssignments}
+                onAdd={assignmentStore.addAssignment}
+                onUpdate={assignmentStore.updateAssignment}
+                onToggleCompletion={
+                  assignmentStore.toggleCompletion
+                }
+                onDelete={assignmentStore.deleteAssignment}
+              />
+            ) : (
+              <ApplicationPlaceholder application={active} />
+            )}
+          </ApplicationWindow>
+        )}
+
+        <div className="desktop-watermark">
+          STUDYFLOW SYSTEMS
+          <br />
+          EST. 2026
+        </div>
+      </main>
+
+      <Taskbar
+        activeApplication={activeApplication}
+        onOpen={openApplication}
+      />
+    </div>
+  )
+}
