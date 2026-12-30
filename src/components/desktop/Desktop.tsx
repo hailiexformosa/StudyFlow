@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Monitor } from 'lucide-react'
 import type { ApplicationId } from '../../types/application'
 import { applications } from './applications'
 import { DesktopIcon } from './DesktopIcon'
 import { Taskbar } from './Taskbar'
+import { RetroComputer } from './RetroComputer'
 import { ApplicationWindow } from '../windows/ApplicationWindow'
 import { AssignmentManager } from '../../features/assignments/AssignmentManager'
 import { SubjectExplorer } from '../../features/subjects/SubjectExplorer'
@@ -122,15 +122,26 @@ export function Desktop() {
     <div className="desktop-shell">
       <main className="desktop-workspace">
         <div className="desktop-brand">
-          <Monitor size={32} aria-hidden="true" />
+          <RetroComputer />
 
-          <h1>StudyFlow OS</h1>
+          <div className="desktop-brand-copy">
+            <h1>
+              StudyFlow
+              <span>OS</span>
+            </h1>
 
-          <p>Your academic life, rebooted.</p>
+            <p>Your academic life, rebooted.</p>
 
-          <span>
-            PERSONAL ACADEMIC SYSTEM / v1.0
-          </span>
+            <div className="desktop-brand-divider" />
+
+            <span className="desktop-brand-version">
+              PERSONAL ACADEMIC SYSTEM
+            </span>
+
+            <span className="desktop-version-number">
+              / v1.0 /
+            </span>
+          </div>
         </div>
 
         <nav
