@@ -449,17 +449,52 @@
     padding-bottom: 65px;
   }
 
-  .desktop-brand {
+  /* Row 1: Desktop folders */
+
+  .desktop-shortcuts {
     grid-column: 1;
     grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-items: center;
+    align-items: start;
+    gap: var(--spacing-xs);
+  }
+
+  .desktop-icon {
+    grid-column: span 2;
+    width: 100%;
+    max-width: 110px;
+  }
+
+  .desktop-icon:nth-child(4) {
+    grid-column: 2 / 4;
+  }
+
+  .desktop-icon:nth-child(5) {
+    grid-column: 4 / 6;
+  }
+
+  .desktop-icon-image {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* Row 2: StudyFlow logo and branding */
+
+  .desktop-brand {
+    grid-column: 1;
+    grid-row: 2;
     flex-direction: row;
     justify-content: center;
+    align-items: center;
     gap: var(--spacing-md);
-    padding: var(--spacing-md) 0;
+    padding: var(--spacing-sm) 0;
   }
 
   .retro-computer {
     width: 90px;
+    flex-shrink: 0;
   }
 
   .desktop-brand-copy {
@@ -485,25 +520,7 @@
     font-size: 9px;
   }
 
-  .desktop-shortcuts {
-    grid-column: 1;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(85px, 1fr)
-    );
-    gap: var(--spacing-xs);
-  }
-
-  .desktop-icon {
-    width: 100%;
-  }
-
-  .desktop-icon-image {
-    width: 52px;
-    height: 52px;
-  }
+  /* Row 3: Application window */
 
   .desktop-window {
     grid-column: 1;
@@ -514,6 +531,8 @@
     min-height: 280px;
     padding: var(--spacing-lg);
   }
+
+  /* Mobile taskbar */
 
   .taskbar-application {
     max-width: 100%;
@@ -552,10 +571,6 @@
 
   .desktop-brand-version {
     letter-spacing: 0;
-  }
-
-  .desktop-shortcuts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .desktop-icon {
